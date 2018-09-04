@@ -1,7 +1,7 @@
-Existing frappe, ERPNext versions
-ERPNext: v10.0.14 (master-jmi)
-Frappe Framework: v10.0.13 (master-jmi)
-JMI ERPNext: v0.0.1 (develop)
+Existing frappe, ERPNext versions <br>
+ERPNext: v10.0.14 (master-jmi) <br>
+Frappe Framework: v10.0.13 (master-jmi) <br>
+JMI ERPNext: v0.0.1 (develop) <br>
 
 Steps followed:
 
