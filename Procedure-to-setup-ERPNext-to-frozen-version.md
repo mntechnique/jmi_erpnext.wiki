@@ -62,7 +62,7 @@ ctrl+x 'Y' SAVE
 	> cd apps/frappe <br>
 
 > 	git remote add mnt https://github.com/mntechnique/frappe.git <br>
-> 		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) <br>
+ 	(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) <br>
 > 	git fetch mnt master-jmi:master-jmi <br>
 > 	git checkout master-jmi <br>
 
@@ -70,7 +70,7 @@ ctrl+x 'Y' SAVE
 	> cd apps/erpnext <br>
 
 > 	git remote add mnt https://github.com/mntechnique/erpnext.git <br>
-> 		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) <br>
+ 	(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) <br>
 > 	git fetch mnt master-jmi:master-jmi <br>
 > 	git checkout master-jmi <br>
 
