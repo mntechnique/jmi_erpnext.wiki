@@ -1,10 +1,6 @@
 > 1. sudo apt-get install python-minimal
 
-> 2. sudo apt-get install build-essential python-setuptools
-
-> 3. wget https://raw.githubusercontent.com/frappe/bench/master/playbooks/install.py
-
-> 4. sudo nano /etc/hosts
+> 2. sudo nano /etc/hosts
 
 it will ask for erp_jmi password
 	It looks like this
@@ -19,6 +15,12 @@ it will ask for erp_jmi password
 > 127.0.1.1       ubuntu14
 
 > ctrl+x 'Y' SAVE
+
+
+
+> 3. sudo apt-get install build-essential python-setuptools
+
+> 4. wget https://raw.githubusercontent.com/frappe/bench/master/playbooks/install.py
 
 
 > 5. sudo python -m easy_install --upgrade pyOpenSSL
@@ -79,18 +81,22 @@ For ERPNext:  <br>
 16. Install ERPNext 
 > 	bench --site jmibarcodes install-app erpnext
 
-17. in frappe-bench
+17. bench drop-site site1.local
+
+18. in frappe-bench
 >        bench use jmibarcodes
 
-18. Run setup wizard
+19. bench setup nginx
 
-19. Custom app: 
+20. open browser, Run setup wizard
+
+21. Custom app: 
 > 	bench get-app https://github.com/mntechnique/jmi_erpnext.git
 
-20. Install custom-app 
+22. Install custom-app 
 > 	bench --site jmibarcodes install-app jmi_erpnext
 
-21. Update database 
+23. Update database 
 	
 > 	mysql -u root -p 'database_name' <~/Folder where database is stored/ <br>
 	To find database name: bench --site jmibarcodes mysql  <br>
