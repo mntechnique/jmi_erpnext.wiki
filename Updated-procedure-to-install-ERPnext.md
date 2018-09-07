@@ -9,14 +9,14 @@ it will ask for erp_jmi password <br>
 127.0.1.1       ubuntu14 <br>
 
 
-**ADD HOST NAME IN THE FIRST LINE NEXT TO localhost**
+**ADD HOST NAME IN THE FIRST LINE NEXT TO localhost**   <br>
 
 **127.0.0.1       localhost ubuntu16.is.cc ('ubuntu16.is.cc' is you hostname)**  <br>
 **127.0.1.1       ubuntu14**
 
 ctrl+x 'Y' SAVE
 
-**3. sudo apt-get install build-essential python-setuptools**
+**3. sudo apt-get install build-essential python-setuptools**  <br>
 
 **4. wget https://raw.githubusercontent.com/frappe/bench/master/playbooks/install.py**
 
@@ -24,15 +24,15 @@ ctrl+x 'Y' SAVE
 	OR <br>
 **   sudo python -m easy_install --upgrade pyOpenSSL**  <br>
 
-(if it is installed by first command skip second)
+(if it is installed by first command skip second)  <br>
 
-6. now log in as root>
+**6. now log in as root** <br>
 
-**cd /etc/fail2ban/jail.d/**
-ls
-there are two files open 'defaults-debian.conf'
+**cd /etc/fail2ban/jail.d/**   <br>
+ls  <br>
+there are two files open 'defaults-debian.conf'   <br>
 
-**nano defaults-debian.conf**
+**nano defaults-debian.conf**  <br>
 
 file contains:
 
@@ -43,55 +43,55 @@ file contains:
 
 ctrl+x 'Y' SAVE
 
-7. sudo service fail2ban stop
-8. sudo service fail2ban start
-9. sudo service fail2ban status
+7. sudo service fail2ban stop <br>
+8. sudo service fail2ban start <br>
+9. sudo service fail2ban status <br>
 
 > you will find the status RUNNING
 
-10. sudo service mysql status
-11. sudo service mysql restart
-12. sudo service mysql status
+10. sudo service mysql status <br>
+11. sudo service mysql restart <br>
+12. sudo service mysql status <br>
 
 > the status is RUNNING
 
-13. sudo python install.py --production --user erp_jmi
+**13. sudo python install.py --production --user erp_jmi**  <br>
+ 
 
-
-14. Add remote: 
+**14. Add remote: **
 	Go into your frappe-bench directory 
 
-For Frappe: 
-	cd apps/frappe 
+For Frappe: <br>
+	cd apps/frappe  <br>
 
-	git remote add mnt https://github.com/mntechnique/frappe.git 
-		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) 
-	git fetch mnt master-jmi:master-jmi 
-	git checkout master-jmi 
+**	git remote add mnt https://github.com/mntechnique/frappe.git**  <br>
+		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes)  <br>
+**	git fetch mnt master-jmi:master-jmi**  <br>
+**	git checkout master-jmi**  <br>
 
-For ERPNext: 
-	cd apps/erpnext 
+For ERPNext:  <br>
+	cd apps/erpnext  <br>
 
-	git remote add mnt https://github.com/mntechnique/erpnext.git 
-		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes) 
-	git fetch mnt master-jmi:master-jmi 
-	git checkout master-jmi
+**	git remote add mnt https://github.com/mntechnique/erpnext.git ** <br>
+		(This remote has a branch master-jmi which is at the freezed version of JMI barcodes)  <br>
+**	git fetch mnt master-jmi:master-jmi ** <br>
+**	git checkout master-jmi** <br>
 
-15. bench new-site jmibarcodes
+**15. bench new-site jmibarcodes**
 
 16. Install ERPNext 
-	bench --site jmibarcodes install-app erpnext
+**	bench --site jmibarcodes install-app erpnext**
 
-17. bench --site jmibarcodes migrate
+**17. bench --site jmibarcodes migrate**
 
-17. bench drop-site site1.local
+**17. bench drop-site site1.local**
 
-18. bench setup nginx
+**18. bench setup nginx**
 
-(You will only see this message :
-Port configuration list:
+(You will only see this message : <br>
+Port configuration list: <br>
 
-Site jmibarcodes assigned port: 80
+Site jmibarcodes assigned port: 80 <br>
 )
 
 19. sudo service nginx reload
@@ -102,22 +102,22 @@ Site jmibarcodes assigned port: 80
 
 22. Run setup wizard
 
-( IF 'tabitem.total_projected_qty error comes: Simply run this in frappe-bench
+**( IF 'tabitem.total_projected_qty error comes: Simply run this in frappe-bench** <br>
 
-bench run-patch erpnext.patches.v7_0.repost_bin_qty_and_item_projected_qty 
-and
-bench --site jmibarcodes migrate
+**bench run-patch erpnext.patches.v7_0.repost_bin_qty_and_item_projected_qty ** <br>
+**and** <br>
+**bench --site jmibarcodes migrate** <br>
 
-)
+**)**
 
-23. Custom app: 
-	bench get-app https://github.com/mntechnique/jmi_erpnext.git
+23. Custom app: <br>
+**	bench get-app https://github.com/mntechnique/jmi_erpnext.git** <br>
 
-24. Install custom-app 
-	bench --site jmibarcodes install-app jmi_erpnext
+24. Install custom-app <br>
+**	bench --site jmibarcodes install-app jmi_erpnext**
 
-25. Update database 
+25. Update database <br> 
 	
-	mysql -u root -p 'database_name' <~/Folder where database is stored/ 
+**	mysql -u root -p 'database_name' <~/Folder where database is stored/ **
 	To find database name: bench --site jmibarcodes mysql 
 	[database_name] is in the square brackets, copy the name from there.****
