@@ -79,15 +79,18 @@ For ERPNext:  <br>
 16. Install ERPNext 
 > 	bench --site jmibarcodes install-app erpnext
 
-17. Run setup wizard
+17. in frappe-bench
+>        bench use jmibarcodes
 
-18. Custom app: 
+18. Run setup wizard
+
+19. Custom app: 
 > 	bench get-app https://github.com/mntechnique/jmi_erpnext.git
 
-19. Install custom-app 
+20. Install custom-app 
 > 	bench --site jmibarcodes install-app jmi_erpnext
 
-20. Update database 
+21. Update database 
 	
 > 	mysql -u root -p 'database_name' <~/Folder where database is stored/ <br>
 	To find database name: bench --site jmibarcodes mysql  <br>
